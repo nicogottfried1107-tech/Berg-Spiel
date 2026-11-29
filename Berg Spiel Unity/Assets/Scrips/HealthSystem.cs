@@ -32,7 +32,7 @@ public class HealthSystem : MonoBehaviour
         if (playerCollider.IsTouchingLayers(LayerMask.GetMask("Water"))
             && kannSchadenErhalten)
         {
-            TakeDamage();
+            InstantDeath();
 
             StartCoroutine(DamageCooldown());
         }

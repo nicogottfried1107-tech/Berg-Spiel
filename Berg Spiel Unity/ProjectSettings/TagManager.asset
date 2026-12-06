@@ -6,6 +6,7 @@ TagManager:
   tags:
   - Bush
   - Boat
+  - Ground
   layers:
   - Default
   - TransparentFX

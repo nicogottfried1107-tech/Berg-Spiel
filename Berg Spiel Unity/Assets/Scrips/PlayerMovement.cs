@@ -1,4 +1,3 @@
-
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -8,6 +7,9 @@ public class PlayerMovement : MonoBehaviour
     public float bounceFactor = 10f;
 
     public float fallMultiplier = 3.0f;
+
+    // NEU: Multiplikator für die Laufgeschwindigkeit (z. B. beim Schieben der Kugel)
+    [HideInInspector] public float movementMultiplier = 1f;
 
     // Ground Check
     public Transform groundCheck;
@@ -78,7 +80,7 @@ public class PlayerMovement : MonoBehaviour
         else if (controlsEnabled && !isKnockedBack)
         {
             rb.linearVelocity = new Vector2(
-                RichtungX * movementForce,
+                RichtungX * movementForce * movementMultiplier,
                 rb.linearVelocity.y
             );
         }
@@ -91,9 +93,7 @@ public class PlayerMovement : MonoBehaviour
         {
             jump();
         }
-        
 
-        
         // Nach dem Landen wieder springen erlauben
         if (isGrounded)
         {
@@ -158,7 +158,7 @@ public class PlayerMovement : MonoBehaviour
 
         Debug.Log("Spielersteuerung deaktiviert!");
     }
-    
+
     public void jump()
     {
         hasJumped = true;

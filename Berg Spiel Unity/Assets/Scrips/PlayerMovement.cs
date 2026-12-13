@@ -85,23 +85,30 @@ public class PlayerMovement : MonoBehaviour
             );
         }
 
-        // Springen
+        // Springen (Space gedrückt halten = immer wieder springen)
         if (controlsEnabled &&
-            Input.GetKeyDown(KeyCode.Space) &&
+            Input.GetKey(KeyCode.Space) &&
             isGrounded &&
             !hasJumped)
         {
             jump();
         }
 
-        // Nach dem Landen wieder springen erlauben
-        if (isGrounded)
+        // Erst nach dem Landen wieder springen erlauben.
+        // Die Geschwindigkeitsprüfung verhindert, dass direkt nach dem
+        // Absprung (GroundCheck berührt noch den Boden) erneut gesprungen wird.
+        if (isGrounded && rb.linearVelocity.y <= 0.1f)
         {
             hasJumped = false;
         }
 
-        // Sprunganimation beim Landen beenden
-        if (isGrounded && rb.linearVelocity.y <= 0)
+        // Sprunganimation beim Landen beenden,
+        // aber nicht, wenn Space gehalten wird (es wird sofort weiter gesprungen)
+        bool springtWeiter =
+            controlsEnabled &&
+            Input.GetKey(KeyCode.Space);
+
+        if (isGrounded && rb.linearVelocity.y <= 0 && !springtWeiter)
         {
             if (anim != null)
             {
@@ -170,6 +177,16 @@ public class PlayerMovement : MonoBehaviour
 
         if (anim != null)
         {
+            // Folgesprung: Sprunganimation wieder von vorne starten
+            if (anim.GetBool("IsJumping"))
+            {
+                anim.Play(
+                    anim.GetCurrentAnimatorStateInfo(0).fullPathHash,
+                    0,
+                    0f
+                );
+            }
+
             anim.SetBool("IsJumping", true);
         }
     }

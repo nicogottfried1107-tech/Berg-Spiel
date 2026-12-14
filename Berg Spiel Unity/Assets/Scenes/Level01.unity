@@ -593,6 +593,8 @@ MonoBehaviour:
   bounceFactor: 7.5
   fallMultiplier: 3.3
   movementMultiplier: 1
+  vineSpeedMultiplier: 1
+  vineJumpMultiplier: 1
   groundCheck: {fileID: 889563516}
   groundCheckRadius: 0.2
   groundLayer:
@@ -9900,7 +9902,7 @@ GameObject:
   - component: {fileID: 446479448}
   - component: {fileID: 446479447}
   m_Layer: 0
-  m_Name: dedc957c-1cec-4bc7-a7bb-ad834686abc3
+  m_Name: wolke 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -9989,12 +9991,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 446479446}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 21.1, y: 7.9, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 11.27332, y: 10.1379, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1000245381}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &450885587
 GameObject:
@@ -16840,6 +16842,7 @@ Transform:
   - {fileID: 1035687227}
   - {fileID: 1357856441}
   - {fileID: 1181131960}
+  - {fileID: 446479449}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1009511713
@@ -54541,4 +54544,3 @@ SceneRoots:
   - {fileID: 228622017}
   - {fileID: 1716814034}
   - {fileID: 282026868}
-  - {fileID: 446479449}

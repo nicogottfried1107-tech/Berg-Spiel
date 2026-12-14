@@ -8,8 +8,16 @@ public class PlayerMovement : MonoBehaviour
 
     public float fallMultiplier = 3.0f;
 
-    // NEU: Multiplikator für die Laufgeschwindigkeit (z. B. beim Schieben der Kugel)
+    // Multiplikator für die Laufgeschwindigkeit (z. B. beim Schieben der Kugel)
     [HideInInspector] public float movementMultiplier = 1f;
+
+    // NEU: Ranken mit weichem Übergang
+    // Aktuelle Werte (gleiten zum Ziel) und Zielwerte (setzt VineZone)
+    private float vineSpeedMultiplier = 1f;
+    private float vineJumpMultiplier = 1f;
+    private float vineSpeedTarget = 1f;
+    private float vineJumpTarget = 1f;
+    private float vineTransitionTime = 0.3f;
 
     // Ground Check
     public Transform groundCheck;
@@ -32,7 +40,7 @@ public class PlayerMovement : MonoBehaviour
     // Spielersteuerung
     private bool controlsEnabled = true;
 
-    // NEU: Automatischer Gondel-Einstieg
+    // Automatischer Gondel-Einstieg
     private bool enteringGondel = false;
 
     void Start()
@@ -48,6 +56,22 @@ public class PlayerMovement : MonoBehaviour
         Debug.Log("Animator gefunden: " + (anim != null));
     }
 
+    // NEU: Wird von VineZone beim Betreten aufgerufen
+    public void SetVine(float speed, float jump, float transitionTime)
+    {
+        vineSpeedTarget = speed;
+        vineJumpTarget = jump;
+        vineTransitionTime = Mathf.Max(0.01f, transitionTime);
+    }
+
+    // NEU: Wird von VineZone beim Verlassen aufgerufen
+    public void ClearVine(float transitionTime)
+    {
+        vineSpeedTarget = 1f;
+        vineJumpTarget = 1f;
+        vineTransitionTime = Mathf.Max(0.01f, transitionTime);
+    }
+
     void Update()
     {
         if (groundCheck == null)
@@ -57,6 +81,15 @@ public class PlayerMovement : MonoBehaviour
             );
             return;
         }
+
+        // NEU: Ranken-Multiplikatoren weich zum Ziel gleiten lassen
+        float step = Time.deltaTime / vineTransitionTime;
+        vineSpeedMultiplier = Mathf.MoveTowards(
+            vineSpeedMultiplier, vineSpeedTarget, step
+        );
+        vineJumpMultiplier = Mathf.MoveTowards(
+            vineJumpMultiplier, vineJumpTarget, step
+        );
 
         isGrounded = Physics2D.OverlapCircle(
             groundCheck.position,
@@ -80,7 +113,7 @@ public class PlayerMovement : MonoBehaviour
         else if (controlsEnabled && !isKnockedBack)
         {
             rb.linearVelocity = new Vector2(
-                RichtungX * movementForce * movementMultiplier,
+                RichtungX * movementForce * movementMultiplier * vineSpeedMultiplier,
                 rb.linearVelocity.y
             );
         }
@@ -172,7 +205,7 @@ public class PlayerMovement : MonoBehaviour
 
         rb.linearVelocity = new Vector2(
             rb.linearVelocity.x,
-            jumpForce
+            jumpForce * vineJumpMultiplier
         );
 
         if (anim != null)
@@ -191,7 +224,7 @@ public class PlayerMovement : MonoBehaviour
         }
     }
 
-    // NEU: Gondel-Einstiegsanimation starten
+    // Gondel-Einstiegsanimation starten
     public void StartGondelEntry()
     {
         enteringGondel = true;
@@ -208,7 +241,7 @@ public class PlayerMovement : MonoBehaviour
         Debug.Log("Gondel-Einstieg gestartet!");
     }
 
-    // NEU: Gondel-Einstieg beenden
+    // Gondel-Einstieg beenden
     public void StopGondelEntry()
     {
         enteringGondel = false;

@@ -66,4 +66,9 @@ public class GameTimer : MonoBehaviour
 
         UpdateTimerText();
     }
+
+    public int getFinalTime()
+    {
+        return (int)(elapsedTime * 1000);
+    }
 }

@@ -15,11 +15,8 @@ public class GondelMovement : MonoBehaviour
 
     void Start()
     {
-        Vector3 start  = directionPoints[pointIndex-1].transform.position;
-        Vector3 goal = directionPoints[pointIndex].transform.position;
-        float length = Vector3.Distance(start, goal);
-        float duration = length / velocity;
-        timeSinceLastPoint = 0;
+        start = directionPoints[pointIndex - 1].transform.position;
+        goal = directionPoints[pointIndex].transform.position;
     }
 
     // Update is called once per frame

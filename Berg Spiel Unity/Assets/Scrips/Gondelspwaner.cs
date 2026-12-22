@@ -1,21 +1,29 @@
+using System.Collections;
 using UnityEngine;
 
 public class Gondelspwaner : MonoBehaviour
 {
 
-    public GameObject[] directionPoints;
+    
     public GameObject GondelPrefab;
-    public float velocity;
+    public GameObject Parent;
+    public float SpawnRate;
 
 
     void Start()
     {
-        
+        StartCoroutine(SpawnGondelRoutine());
     }
 
-    // Update is called once per frame
-    void Update()
+    public IEnumerator SpawnGondelRoutine()
     {
-        
+        while (true)
+        {
+            yield return new WaitForSeconds(SpawnRate);
+            GameObject gondel = Instantiate(GondelPrefab, transform.position, Quaternion.identity);
+            gondel.transform.parent = Parent.transform;
+            gondel.SetActive(true);
+        }
     }
+    
 }

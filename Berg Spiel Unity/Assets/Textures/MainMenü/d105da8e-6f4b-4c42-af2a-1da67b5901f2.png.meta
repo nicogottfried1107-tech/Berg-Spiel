@@ -1,19 +1,52 @@
 fileFormatVersion: 2
-guid: 72e32f7d8ce34f84f929ea93fb93410a
+guid: c480f50ee5c8152459ef768ab1be1104
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 773471638639696629
-    second: levelauswahl_v3-export_0
+      213: 1098142095336774079
+    second: d105da8e-6f4b-4c42-af2a-1da67b5901f2_0
   - first:
-      213: -860711724724678595
-    second: levelauswahl_v3-export_1
+      213: -1058126566330861180
+    second: d105da8e-6f4b-4c42-af2a-1da67b5901f2_1
   - first:
-      213: -3361818294334086428
-    second: levelauswahl_v3-export_2
+      213: 8264406494646399180
+    second: d105da8e-6f4b-4c42-af2a-1da67b5901f2_2
   - first:
-      213: 7692417700587938034
-    second: levelauswahl_v3-export_3
+      213: -237136254581007667
+    second: d105da8e-6f4b-4c42-af2a-1da67b5901f2_3
+  - first:
+      213: 4661297757868158122
+    second: d105da8e-6f4b-4c42-af2a-1da67b5901f2_4
+  - first:
+      213: -8824746555606363059
+    second: d105da8e-6f4b-4c42-af2a-1da67b5901f2_5
+  - first:
+      213: 9012761515282969855
+    second: d105da8e-6f4b-4c42-af2a-1da67b5901f2_6
+  - first:
+      213: 8806196259033787741
+    second: d105da8e-6f4b-4c42-af2a-1da67b5901f2_7
+  - first:
+      213: -1584773790777122730
+    second: d105da8e-6f4b-4c42-af2a-1da67b5901f2_8
+  - first:
+      213: 5984383381062661536
+    second: d105da8e-6f4b-4c42-af2a-1da67b5901f2_9
+  - first:
+      213: -7263739511760824188
+    second: d105da8e-6f4b-4c42-af2a-1da67b5901f2_10
+  - first:
+      213: -3107598049798738185
+    second: d105da8e-6f4b-4c42-af2a-1da67b5901f2_11
+  - first:
+      213: 6517911934489659072
+    second: d105da8e-6f4b-4c42-af2a-1da67b5901f2_12
+  - first:
+      213: -5016942781645256260
+    second: d105da8e-6f4b-4c42-af2a-1da67b5901f2_13
+  - first:
+      213: 2479148944374382315
+    second: d105da8e-6f4b-4c42-af2a-1da67b5901f2_14
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -55,7 +88,7 @@ TextureImporter:
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 1
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -122,89 +155,89 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: levelauswahl_v3-export_0
+      name: d105da8e-6f4b-4c42-af2a-1da67b5901f2_0
       rect:
         serializedVersion: 2
-        x: 151
-        y: 230
-        width: 359
-        height: 124
+        x: 31
+        y: 1439
+        width: 1926
+        height: 306
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5fa55f87b5cebba00800000000000000
-      internalID: 773471638639696629
+      spriteID: fb99371ea626d3f00800000000000000
+      internalID: 1098142095336774079
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: levelauswahl_v3-export_1
+      name: d105da8e-6f4b-4c42-af2a-1da67b5901f2_12
       rect:
         serializedVersion: 2
-        x: 167
-        y: 162
-        width: 328
-        height: 62
+        x: 231
+        y: 943
+        width: 1514
+        height: 386
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: d3095c12f332e04f0800000000000000
-      internalID: -860711724724678595
+      spriteID: 0c6098cfe56447a50800000000000000
+      internalID: 6517911934489659072
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: levelauswahl_v3-export_2
+      name: d105da8e-6f4b-4c42-af2a-1da67b5901f2_13
       rect:
         serializedVersion: 2
-        x: 167
-        y: 94
-        width: 328
-        height: 62
+        x: 231
+        y: 495
+        width: 1514
+        height: 386
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 4e2aecea21c6851d0800000000000000
-      internalID: -3361818294334086428
+      spriteID: cb90399fe1d306ab0800000000000000
+      internalID: -5016942781645256260
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: levelauswahl_v3-export_3
+      name: d105da8e-6f4b-4c42-af2a-1da67b5901f2_14
       rect:
         serializedVersion: 2
-        x: 167
-        y: 26
-        width: 328
-        height: 62
+        x: 231
+        y: 47
+        width: 1514
+        height: 386
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 2f0a87b7425f0ca60800000000000000
-      internalID: 7692417700587938034
+      spriteID: bee38be64d4b76220800000000000000
+      internalID: 2479148944374382315
       vertices: []
       indices: 
       edges: []
@@ -213,7 +246,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 5e97eb03825dee720800000000000000
+    spriteID: c4fa876a390d31348a398acd8945e12d
     internalID: 0
     vertices: []
     indices: 
@@ -223,10 +256,21 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      levelauswahl_v3-export_0: 773471638639696629
-      levelauswahl_v3-export_1: -860711724724678595
-      levelauswahl_v3-export_2: -3361818294334086428
-      levelauswahl_v3-export_3: 7692417700587938034
+      d105da8e-6f4b-4c42-af2a-1da67b5901f2_0: 1098142095336774079
+      d105da8e-6f4b-4c42-af2a-1da67b5901f2_1: -1058126566330861180
+      d105da8e-6f4b-4c42-af2a-1da67b5901f2_10: -7263739511760824188
+      d105da8e-6f4b-4c42-af2a-1da67b5901f2_11: -3107598049798738185
+      d105da8e-6f4b-4c42-af2a-1da67b5901f2_12: 6517911934489659072
+      d105da8e-6f4b-4c42-af2a-1da67b5901f2_13: -5016942781645256260
+      d105da8e-6f4b-4c42-af2a-1da67b5901f2_14: 2479148944374382315
+      d105da8e-6f4b-4c42-af2a-1da67b5901f2_2: 8264406494646399180
+      d105da8e-6f4b-4c42-af2a-1da67b5901f2_3: -237136254581007667
+      d105da8e-6f4b-4c42-af2a-1da67b5901f2_4: 4661297757868158122
+      d105da8e-6f4b-4c42-af2a-1da67b5901f2_5: -8824746555606363059
+      d105da8e-6f4b-4c42-af2a-1da67b5901f2_6: 9012761515282969855
+      d105da8e-6f4b-4c42-af2a-1da67b5901f2_7: 8806196259033787741
+      d105da8e-6f4b-4c42-af2a-1da67b5901f2_8: -1584773790777122730
+      d105da8e-6f4b-4c42-af2a-1da67b5901f2_9: 5984383381062661536
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

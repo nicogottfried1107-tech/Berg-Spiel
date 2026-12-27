@@ -1,29 +1,27 @@
 using UnityEngine;
 using TMPro;
 using LootLocker.Requests;
-using System.Collections;
 
 public class LeaderController : MonoBehaviour
 {
     public GameTimer gameTimer;
     public TMP_InputField NameInput;
     public LeaderboardUI leaderboardUI;
-    public string leaderboardKey = "default";
+    public string leaderboardKey = "default";   // Key des GENERIC Leaderboards
     public int timeMs;   // Zeit in Millisekunden
 
-    private static string playerCode;
-    private string memberID;
     private bool sessionReady = false;
+
+    // Der Name ist der Identifier des Eintrags
+    private string CurrentName => NameInput.text.Trim();
 
     private void Start()
     {
-        leaderboardUI.SetOwnName(NameInput.text.Trim());
+        leaderboardUI.SetOwnName(CurrentName);
         NameInput.onValueChanged.AddListener(text => leaderboardUI.SetOwnName(text.Trim()));
 
-        if (string.IsNullOrEmpty(playerCode))
-            playerCode = System.Guid.NewGuid().ToString();
-
-        LootLockerSDKManager.StartGuestSession(playerCode, (response) =>
+        // Die Session dient nur noch dem Zugriff auf die API
+        LootLockerSDKManager.StartGuestSession((response) =>
         {
             if (!response.success)
             {
@@ -31,19 +29,15 @@ public class LeaderController : MonoBehaviour
                 return;
             }
 
-            memberID = response.player_id.ToString();
             sessionReady = true;
-            leaderboardUI.Refresh(leaderboardKey, memberID);
+            leaderboardUI.Refresh(leaderboardKey, CurrentName);
         });
     }
-
-    // Aus deinem Spiel aufrufen, wenn der Lauf beendet ist
-    
 
     // Mit dem Button verbinden
     public void SubmitScore()
     {
-        string playerName = NameInput.text.Trim();
+        string playerName = CurrentName;
 
         if (!sessionReady)
         {
@@ -69,31 +63,18 @@ public class LeaderController : MonoBehaviour
             return;
         }
 
-        // ab hier bleibt alles wie bisher (SetPlayerName, SubmitScore, Refresh)
-
-        LootLockerSDKManager.SetPlayerName(playerName, (nameResponse) =>
+        // Gleicher Name = gleicher Eintrag, neuer Name = neuer Eintrag
+        LootLockerSDKManager.SubmitScore(playerName, timeMs, leaderboardKey, (response) =>
         {
-            if (!nameResponse.success)
+            if (!response.success)
             {
-                Debug.LogError("Name nicht gespeichert: " + nameResponse.errorData);
+                Debug.LogError("Zeit nicht gesendet: " + response.errorData);
                 return;
             }
 
-            LootLockerSDKManager.SubmitScore(memberID, timeMs, leaderboardKey, (response) =>
-            {
-                if (!response.success)
-                {
-                    Debug.LogError("Zeit nicht gesendet: " + response.errorData);
-                    return;
-                }
-
-                Debug.Log($"Gesendet: {timeMs} ms, gespeichert: {response.score} ms, Platz {response.rank}");
-                leaderboardUI.SetLocalResult(playerName, response.score);
-                leaderboardUI.Refresh(leaderboardKey, memberID);
-                
-            });
+            Debug.Log($"Gesendet: {timeMs} ms, gespeichert: {response.score} ms, Platz {response.rank}");
+            leaderboardUI.SetLocalResult(playerName, response.score);
+            leaderboardUI.Refresh(leaderboardKey, playerName);
         });
     }
-
-   
 }

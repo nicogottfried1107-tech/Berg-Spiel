@@ -99,7 +99,7 @@ public class PlayerMovement : MonoBehaviour
 
         // Bewegungsrichtung ermitteln
         float RichtungX = controlsEnabled
-            ? Input.GetAxis("Horizontal")
+            ? Input.GetAxisRaw("Horizontal")
             : 0f;
 
         // Bewegung
@@ -116,6 +116,7 @@ public class PlayerMovement : MonoBehaviour
                 RichtungX * movementForce * movementMultiplier * vineSpeedMultiplier,
                 rb.linearVelocity.y
             );
+            
         }
 
         // Springen (Space gedrückt halten = immer wieder springen)
@@ -255,9 +256,18 @@ public class PlayerMovement : MonoBehaviour
     public void BackBounceBush(Transform bush)
     {
         isKnockedBack = true;
+        Vector2 direction;
+        if(transform.position.x- bush.position.x > 0)
+        {
+            direction = new Vector2(1, 0);
+        }
+        else
+        {
+            direction = new Vector2(-1, 0);
 
-        Vector2 direction =
-            (transform.position - bush.position).normalized;
+        }
+        //Vector2 direction =
+            //(transform.position - bush.position).normalized;
 
         rb.linearVelocity = Vector2.zero;
 

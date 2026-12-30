@@ -93161,6 +93161,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1830244877}
   - component: {fileID: 1830244878}
+  - component: {fileID: 1830244879}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -93200,6 +93201,103 @@ MonoBehaviour:
   pauseButtonImage: {fileID: 581976245}
   normalSprite: {fileID: 3043947319526497523, guid: 1e0576377b94e7147b92d4c850a1f0e1, type: 3}
   pausedSprite: {fileID: 373881917339616232, guid: 1e0576377b94e7147b92d4c850a1f0e1, type: 3}
+--- !u!82 &1830244879
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1830244876}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 8300000, guid: ff293e8c930589041b09fa5d83890b2f, type: 3}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 1
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &1925313047
 GameObject:
   m_ObjectHideFlags: 0
@@ -93211,7 +93309,6 @@ GameObject:
   - component: {fileID: 1925313048}
   - component: {fileID: 1925313053}
   - component: {fileID: 1925313052}
-  - component: {fileID: 1925313051}
   - component: {fileID: 1925313050}
   - component: {fileID: 1925313049}
   m_Layer: 5
@@ -93301,7 +93398,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1925313051}
+      - m_Target: {fileID: 2042888431}
         m_TargetAssemblyTypeName: MusicToggle, Assembly-CSharp
         m_MethodName: ToggleMusic
         m_Mode: 1
@@ -93313,21 +93410,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
---- !u!114 &1925313051
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1925313047}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b64142efca6812c4796b796944710e9e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MusicToggle
-  musicButtonImage: {fileID: 1925313052}
-  musicOnSprite: {fileID: 2067019152872694114, guid: 1e0576377b94e7147b92d4c850a1f0e1, type: 3}
-  musicOffSprite: {fileID: 1123644310170690668, guid: 1e0576377b94e7147b92d4c850a1f0e1, type: 3}
 --- !u!114 &1925313052
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -94139,6 +94221,7 @@ GameObject:
   - component: {fileID: 2042888426}
   - component: {fileID: 2042888425}
   - component: {fileID: 2042888429}
+  - component: {fileID: 2042888431}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -94259,6 +94342,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4557ac35235c5a64c9d6305f715e9340, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ButtonManager
+--- !u!114 &2042888431
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2042888424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b64142efca6812c4796b796944710e9e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MusicToggle
+  musicButtonImage: {fileID: 1925313052}
+  musicOnSprite: {fileID: 2067019152872694114, guid: 1e0576377b94e7147b92d4c850a1f0e1, type: 3}
+  musicOffSprite: {fileID: 1123644310170690668, guid: 1e0576377b94e7147b92d4c850a1f0e1, type: 3}
+  music: {fileID: 1830244879}
 --- !u!1 &2108901532
 GameObject:
   m_ObjectHideFlags: 0

@@ -7,20 +7,40 @@ public class MusicToggle : MonoBehaviour
 
     public Sprite musicOnSprite;
     public Sprite musicOffSprite;
+    public AudioSource music;
 
     private bool musicOn = true;
 
     void Start()
     {
-        musicOn = !AudioListener.pause;
+        musicOn = Var.musicOn;
         UpdateButton();
+        if(musicOn)
+        {
+            music.Play();
+        }
+        else
+        {
+            music.Pause();
+        }
     }
 
     public void ToggleMusic()
     {
         musicOn = !musicOn;
+        Var.musicOn = musicOn;
+        if (!musicOn)
+        {
+            music.Pause();
+        }
+        else
+        {
+            music.Play();
+        }
+        
 
-        AudioListener.pause = !musicOn;
+
+        //AudioListener.pause = !musicOn;
 
         UpdateButton();
     }
